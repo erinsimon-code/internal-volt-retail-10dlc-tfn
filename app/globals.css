@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --volt-black: #000000;       /* announcement bar, header, footer, hero */
+  --volt-ink: #111827;         /* body text on light backgrounds */
+  --volt-charcoal: #23262B;    /* dark cards / sections */
+  --volt-yellow: #FFEB3B;      /* primary accent, buttons */
+  --volt-yellow-dark: #FDD835; /* button hover */
+  --volt-gray: #6B7280;        /* secondary text */
+  --volt-light-gray: #E5E7EB;  /* borders */
+  --volt-off-white: #F9FAFB;   /* light section backgrounds */
+  --volt-white: #FFFFFF;
+}
+
+@theme inline {
+  --color-background: var(--volt-off-white);
+  --color-foreground: var(--volt-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--volt-off-white);
+  color: var(--volt-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Primary button: yellow fill, BLACK text, darker yellow on hover */
+.btn-yellow {
+  background: var(--volt-yellow);
+  color: #000000;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+.btn-yellow:hover {
+  background: var(--volt-yellow-dark);
+}
+.btn-yellow:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary button for dark backgrounds */
+.btn-outline-light {
+  color: var(--volt-white);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Secondary button for light backgrounds */
+.btn-outline-dark {
+  color: var(--volt-black);
+  border: 2px solid var(--volt-black);
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-outline-dark:hover {
+  background: var(--volt-light-gray);
+}
+
+/* Links on light backgrounds: ink, underlined (never yellow on white) */
+.link-ink {
+  color: var(--volt-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-ink:hover {
+  color: var(--volt-black);
+}
+
+/* Links on dark backgrounds */
+.link-light {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.15s ease;
+}
+.link-light:hover {
+  color: var(--volt-yellow);
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--volt-ink);
+  outline-offset: 2px;
+}
+.dark-surface :focus-visible {
+  outline-color: var(--volt-yellow);
+}
